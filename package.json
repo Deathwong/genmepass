@@ -1,0 +1,17 @@
+{
+  "name": "genmepass",
+  "version": "1.0.0",
+  "description": "Modern password generator with Node.js and vanilla JS",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["password", "generator", "express", "crypto"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

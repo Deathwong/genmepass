@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>genmepass</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <h1>GenMePass</h1>
+        <p>Génére des mots de passe robustes, modernes et instantanés.</p>
+      </header>
+
+      <section class="password-panel">
+        <div class="password-display" id="passwordDisplay">Chargement...</div>
+        <div class="actions">
+          <button id="regenerateBtn" type="button" class="btn btn-secondary">Régénérer</button>
+          <button id="copyBtn" type="button" class="btn btn-primary">Copier le mot de passe</button>
+        </div>
+      </section>
+
+      <section class="strength-panel">
+        <div class="strength-head">
+          <span>Force du mot de passe</span>
+          <span id="strengthLabel">Moyen</span>
+        </div>
+        <div class="strength-track">
+          <div id="strengthFill" class="strength-fill"></div>
+        </div>
+      </section>
+
+      <section class="options-panel">
+        <h2>Options</h2>
+
+        <div class="option-row">
+          <label for="lengthRange">Longueur</label>
+          <div class="length-group">
+            <input id="lengthRange" type="range" min="8" max="64" value="16" />
+            <span id="lengthValue">16</span>
+          </div>
+        </div>
+
+        <div class="checkbox-grid">
+          <label><input id="uppercase" type="checkbox" checked /> Majuscules</label>
+          <label><input id="lowercase" type="checkbox" checked /> Minuscules</label>
+          <label><input id="numbers" type="checkbox" checked /> Chiffres</label>
+          <label><input id="symbols" type="checkbox" checked /> Symboles</label>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
