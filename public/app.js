@@ -64,6 +64,29 @@ async function refreshPassword() {
   }
 }
 
+function fallbackCopy(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.setAttribute('readonly', '');
+  textarea.style.position = 'fixed';
+  textarea.style.left = '-9999px';
+  document.body.appendChild(textarea);
+  textarea.focus();
+  textarea.select();
+  const ok = document.execCommand('copy');
+  document.body.removeChild(textarea);
+  return ok;
+}
+
+async function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    await navigator.clipboard.writeText(text);
+    return true;
+  }
+
+  return fallbackCopy(text);
+}
+
 lengthRange.addEventListener('input', () => {
   lengthValue.textContent = lengthRange.value;
   refreshPassword();
@@ -77,7 +100,10 @@ regenerateBtn.addEventListener('click', refreshPassword);
 
 copyBtn.addEventListener('click', async () => {
   try {
-    await navigator.clipboard.writeText(passwordDisplay.textContent || '');
+    const copied = await copyText(passwordDisplay.textContent || '');
+    if (!copied) {
+      throw new Error('copy failed');
+    }
     const previousLabel = copyBtn.textContent;
     copyBtn.textContent = 'Copie';
 
